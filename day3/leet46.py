@@ -1,0 +1,23 @@
+
+class Solution(object):
+    def permute(self, nums):
+        result = []
+
+        def backtrack(path):
+            if len(path) == len(nums):
+                result.append(path[:])
+                return
+
+            for num in nums:
+                if num not in path:
+                    path.append(num)
+                    backtrack(path)
+                    path.pop()
+
+        backtrack([])
+        return result
+
+
+nums = [1, 2, 3]
+sol = Solution()
+print(sol.permute(nums))
